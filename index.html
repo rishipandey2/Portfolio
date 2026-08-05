@@ -382,132 +382,121 @@ h1{
 
 
 
-/* Projects — filled stages + View pill */
+/* Projects — minimal editorial list */
 .works{
   display:grid;
-  grid-template-columns:repeat(2, minmax(0, 1fr));
-  gap:22px 16px;
-  width:min(100%, 400px);
+  gap:0;
+  width:min(100%, 660px);
   margin:0 auto;
-  text-align:center;
+  text-align:left;
+  border-top:1px solid var(--border);
 }
 .work-card{
   position:relative;
   display:flex;
-  flex-direction:column;
   align-items:center;
-  padding:0;
-  border:none;
+  gap:16px;
+  width:100%;
+  padding:14px 0;
+  min-height:60px;
+  border:0;
+  border-bottom:1px solid var(--border);
+  border-radius:0;
   background:transparent;
   cursor:pointer;
-  box-shadow:none;
+  transition:transform .28s var(--ease-spring), background .25s ease;
   -webkit-tap-highlight-color:transparent;
 }
-.work-card:focus-visible{outline:none}
-.work-card:focus-visible .work-card__stage{box-shadow:var(--focus)}
+.work-card:hover{
+  transform:translateX(2px);
+  background:rgba(20,20,19,.012);
+}
+[data-theme="dark"] .work-card:hover{
+  background:rgba(255,255,255,.02);
+}
+.work-card:focus-visible{outline:none;box-shadow:var(--focus)}
 
-.work-card__stage{
-  position:relative;
+.work-card__stage{display:none}
+
+.work-card__index{
+  flex-shrink:0;
+  width:42px;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+
+.work-card__label{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
   width:100%;
-  aspect-ratio:1.15 / 1;
-  border-radius:20px;
-  background:#ebebeb;
-  overflow:hidden;
-  isolation:isolate;
-  transition:transform .4s var(--ease-spring), box-shadow .4s var(--ease);
+  padding:0 2px 0 0;
+  margin-top:0;
+  text-align:left;
 }
-[data-theme="dark"] .work-card__stage{background:#161618}
-.work-card:hover .work-card__stage{
-  transform:translateY(-3px);
-  box-shadow:0 14px 36px rgba(0,0,0,.1);
+.work-card__name-wrap{
+  min-width:0;
+  flex:1 1 auto;
 }
-[data-theme="dark"] .work-card:hover .work-card__stage{
-  box-shadow:0 14px 36px rgba(0,0,0,.4);
+.work-card__name{
+  font-size:17px;
+  font-weight:500;
+  letter-spacing:-.03em;
+  color:var(--text);
+  line-height:1.18;
 }
-
-.work-card__shot{
-  position:absolute;inset:0;
-  width:100%;height:100%;
-  object-fit:cover;
-  object-position:top center;
-  display:block;
-  transition:transform .55s var(--ease-spring), filter .35s ease;
+.work-card__meta{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:3px;
+  letter-spacing:.01em;
 }
-.work-card:hover .work-card__shot{
-  transform:scale(1.04);
-}
-
-/* soft veil so View stays readable */
-.work-card__stage::after{
-  content:"";
-  position:absolute;inset:0;
-  background:linear-gradient(to top, rgba(0,0,0,.28) 0%, transparent 42%);
-  opacity:0;
-  transition:opacity .3s ease;
-  pointer-events:none;
-  z-index:1;
-}
-.work-card:hover .work-card__stage::after{opacity:1}
-
-/* View — small centered pill, scale+fade like reference */
 .work-card__view{
-  position:absolute;
-  left:50%;
-  top:50%;
-  z-index:2;
+  flex-shrink:0;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  padding:8px 16px;
+  min-width:64px;
+  padding:8px 12px;
   border-radius:999px;
-  background:#0a0a0a;
-  color:#fafafa;
-  font-size:12.5px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  font-size:11.5px;
   font-weight:500;
-  letter-spacing:.01em;
+  letter-spacing:.02em;
   line-height:1;
-  opacity:0;
-  transform:translate(-50%, -50%) scale(.86);
-  pointer-events:none;
-  transition:
-    opacity .22s ease,
-    transform .32s cubic-bezier(.22,1,.36,1);
-  box-shadow:0 6px 20px rgba(0,0,0,.25);
+  transition:background .25s ease, border-color .25s ease, transform .2s ease;
 }
 [data-theme="dark"] .work-card__view{
-  background:#f4f4f5;
-  color:#0a0a0a;
+  border-color:rgba(243,243,241,.12);
 }
 .work-card:hover .work-card__view,
 .work-card:focus-visible .work-card__view,
 .work-card:active .work-card__view{
-  opacity:1;
-  transform:translate(-50%, -50%) scale(1);
+  background:rgba(20,20,19,.04);
+  border-color:rgba(20,20,19,.2);
+  transform:translateX(-1px);
+}
+[data-theme="dark"] .work-card:hover .work-card__view,
+[data-theme="dark"] .work-card:focus-visible .work-card__view,
+[data-theme="dark"] .work-card:active .work-card__view{
+  background:rgba(255,255,255,.04);
+  border-color:rgba(255,255,255,.18);
 }
 
-.work-card__label{
-  margin-top:12px;
-  width:100%;
-  text-align:center;
-  padding:0 2px;
-}
-.work-card__name{
-  font-size:13.5px;
-  font-weight:500;
-  letter-spacing:-.02em;
-  color:var(--text);
-  line-height:1.25;
-}
-.work-card__meta{
-  font-size:11.5px;
-  color:var(--muted);
-  margin-top:2px;
-  letter-spacing:.01em;
-}
-.work-card:last-child:nth-child(odd){
-  grid-column:1 / -1;
-  width:calc(50% - 8px);
-  justify-self:center;
+@media (min-width: 900px) {
+  .works {
+    width:min(100%, 700px);
+  }
+  .work-card {
+    padding:16px 0;
+  }
 }
 
 .site-chat__fab{
@@ -854,9 +843,33 @@ body::before{
       <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 6.8C4.5 5.5 5.55 4.5 6.85 4.5h2.3c1.3 0 2.35 1 2.35 2.3v2.3c0 1.3-1.05 2.35-2.35 2.35h-2.3c-1.3 0-2.35-1.05-2.35-2.35V6.8z" fill="currentColor"/><path d="M13.2 11.2c0-1.3 1.05-2.35 2.35-2.35h1.3c1.3 0 2.35 1.05 2.35 2.35v5.1c0 1.3-1.05 2.35-2.35 2.35h-1.3c-1.3 0-2.35-1.05-2.35-2.35v-5.1z" fill="currentColor" opacity=".82"/><path d="M6.8 14.5c0-.9.7-1.6 1.55-1.6h2.3c.85 0 1.55.7 1.55 1.6v2.1c0 .9-.7 1.6-1.55 1.6h-2.3c-.85 0-1.55-.7-1.55-1.6v-2.1z" fill="currentColor" opacity=".5"/></svg>
     </div>
     <div class="nav-panel" id="navPanel">
-      <a class="nav-link" href="mailto:rahul@example.com" data-config="email"><span class="nav-link__label"><span class="nav-link__char">m</span><span class="nav-link__char">a</span><span class="nav-link__char">i</span><span class="nav-link__char">l</span></span></a>
-      <a class="nav-link" href="https://linkedin.com/in/rahulpandey" target="_blank" rel="noopener" data-config="linkedin"><span class="nav-link__label"><span class="nav-link__char">l</span><span class="nav-link__char">i</span><span class="nav-link__char">n</span><span class="nav-link__char">k</span><span class="nav-link__char">e</span><span class="nav-link__char">d</span><span class="nav-link__char">i</span><span class="nav-link__char">n</span></span></a>
-      <a class="nav-link" href="resume.pdf" download="Rahul_Pandey_Frontend_Developer.pdf" data-config="resume"><span class="nav-link__label"><span class="nav-link__char">r</span><span class="nav-link__char">e</span><span class="nav-link__char">s</span><span class="nav-link__char">u</span><span class="nav-link__char">m</span><span class="nav-link__char">e</span></span></a>
+<a class="nav-link"
+   href="https://mail.google.com/mail/?view=cm&fs=1&to=rishipandeyinfo@gmail.com"
+   target="_blank"
+   rel="noopener">
+    <span class="nav-link__label">
+        <span class="nav-link__char">m</span>
+        <span class="nav-link__char">a</span>
+        <span class="nav-link__char">i</span>
+        <span class="nav-link__char">l</span>
+    </span>
+</a>
+      <a class="nav-link" href="https://www.linkedin.com/in/rahul-pandey-363136364" target="_blank" rel="noopener" data-config="linkedin"><span class="nav-link__label"><span class="nav-link__char">l</span><span class="nav-link__char">i</span><span class="nav-link__char">n</span><span class="nav-link__char">k</span><span class="nav-link__char">e</span><span class="nav-link__char">d</span><span class="nav-link__char">i</span><span class="nav-link__char">n</span></span></a>
+
+      <a class="nav-link" href="https://github.com/rishipandey2" target="_blank" rel="noopener" data-config="linkedin"><span class="nav-link__label"><span class="nav-link__char">g</span><span class="nav-link__char">i</span><span class="nav-link__char">t</span><span class="nav-link__char">h</span><span class="nav-link__char">u</span><span class="nav-link__char">b</span></a>
+    <a class="nav-link"
+   href="Resume.pdf"
+   download="Resume.pdf"
+   data-config="resume">
+    <span class="nav-link__label">
+        <span class="nav-link__char">r</span>
+        <span class="nav-link__char">e</span>
+        <span class="nav-link__char">s</span>
+        <span class="nav-link__char">u</span>
+        <span class="nav-link__char">m</span>
+        <span class="nav-link__char">e</span>
+    </span>
+</a>
       <div class="nav-status"><span class="nav-status__dot"></span><span data-config="status">Available</span></div>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
@@ -894,68 +907,53 @@ body::before{
 </div>
   <div class="works">
     <div class="work-card" data-case="mono" role="button" tabindex="0" aria-label="Open Mono case study">
-      <div class="work-card__stage">
-        <picture>
-          <source type="image/webp" srcset="shots/mono-1.webp"/>
-          <img class="work-card__shot" src="shots/mono-1.jpg" alt="" width="400" height="350" loading="lazy" decoding="async"/>
-        </picture>
-        <span class="work-card__view">View</span>
-      </div>
+      <span class="work-card__index">01</span>
       <div class="work-card__label">
-        <div class="work-card__name">Mono</div>
-        <div class="work-card__meta">Issue tracker · JS</div>
+        <div class="work-card__name-wrap">
+          <div class="work-card__name">Mono</div>
+          <div class="work-card__meta">Issue tracker · JS</div>
+        </div>
+        <span class="work-card__view">Open</span>
       </div>
     </div>
     <div class="work-card" data-case="lumen" role="button" tabindex="0" aria-label="Open Lumen case study">
-      <div class="work-card__stage">
-        <picture>
-          <source type="image/webp" srcset="shots/lumen-2.webp"/>
-          <img class="work-card__shot" src="shots/lumen-2.jpg" alt="" width="400" height="350" loading="lazy" decoding="async"/>
-        </picture>
-        <span class="work-card__view">View</span>
-      </div>
+      <span class="work-card__index">02</span>
       <div class="work-card__label">
-        <div class="work-card__name">Lumen</div>
-        <div class="work-card__meta">Diagramming · Canvas</div>
+        <div class="work-card__name-wrap">
+          <div class="work-card__name">Lumen</div>
+          <div class="work-card__meta">Diagramming · Canvas</div>
+        </div>
+        <span class="work-card__view">Open</span>
       </div>
     </div>
     <div class="work-card" data-case="aether" role="button" tabindex="0" aria-label="Open Aether case study">
-      <div class="work-card__stage">
-        <picture>
-          <source type="image/webp" srcset="shots/aether-1.webp"/>
-          <img class="work-card__shot" src="shots/aether-1.jpg" alt="" width="400" height="350" loading="lazy" decoding="async"/>
-        </picture>
-        <span class="work-card__view">View</span>
-      </div>
+      <span class="work-card__index">03</span>
       <div class="work-card__label">
-        <div class="work-card__name">Aether</div>
-        <div class="work-card__meta">Knowledge · React</div>
+        <div class="work-card__name-wrap">
+          <div class="work-card__name">Aether</div>
+          <div class="work-card__meta">Knowledge · React</div>
+        </div>
+        <span class="work-card__view">Open</span>
       </div>
     </div>
     <div class="work-card" data-case="dopamine" role="button" tabindex="0" aria-label="Open Dopamine Debugger case study">
-      <div class="work-card__stage">
-        <picture>
-          <source type="image/webp" srcset="shots/dopamine-1.webp"/>
-          <img class="work-card__shot" src="shots/dopamine-1.jpg" alt="" width="400" height="350" loading="lazy" decoding="async"/>
-        </picture>
-        <span class="work-card__view">View</span>
-      </div>
+      <span class="work-card__index">04</span>
       <div class="work-card__label">
-        <div class="work-card__name">Dopamine Debugger</div>
-        <div class="work-card__meta">Coding game · Next.js</div>
+        <div class="work-card__name-wrap">
+          <div class="work-card__name">Dopamine Debugger</div>
+          <div class="work-card__meta">Coding game · Next.js</div>
+        </div>
+        <span class="work-card__view">Open</span>
       </div>
     </div>
     <div class="work-card" data-case="timebox" role="button" tabindex="0" aria-label="Open Personal Timeboxing case study">
-      <div class="work-card__stage">
-        <picture>
-          <source type="image/webp" srcset="shots/timebox-1.webp"/>
-          <img class="work-card__shot" src="shots/timebox-1.jpg" alt="" width="400" height="350" loading="lazy" decoding="async"/>
-        </picture>
-        <span class="work-card__view">View</span>
-      </div>
+      <span class="work-card__index">05</span>
       <div class="work-card__label">
-        <div class="work-card__name">Personal Timeboxing</div>
-        <div class="work-card__meta">Focus · Next.js</div>
+        <div class="work-card__name-wrap">
+          <div class="work-card__name">Personal Timeboxing</div>
+          <div class="work-card__meta">Focus · Next.js</div>
+        </div>
+        <span class="work-card__view">Open</span>
       </div>
     </div>
   </div>
